@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opuscar Việt · Kho 99 Mẫu Video Code &amp; Giọng Đọc Tiếng Việt</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2320150c'/><text x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='14' fill='%23fff'>&gt;_</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">&gt;_</span>
+        <span>
+          Opuscar Việt
+          <span class="brand-sub">· Gemini 4 Neon</span>
+        </span>
+      </a>
+
+      <div class="cli-pill" aria-hidden="true">
+        <span class="cli-pill-text" id="navCliText">/tao-video --style "impasto" --voice "hoaimy"</span>
+        <span class="cli-cursor"></span>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#voices" class="btn btn-sm btn-secondary">Giọng Tiếng Việt</a>
+        <a href="#templates" class="btn btn-sm btn-primary">Kho 99 Mẫu</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow-pill">
+          <span>99 MẪU VIDEO CODE · 15 CHỦ ĐỀ · 0 API KEY</span>
+        </div>
+        <h1 class="hero-title">
+          Biến ý tưởng thành video tiếng Việt chỉ với một câu lệnh.
+        </h1>
+        <p class="hero-sub">
+          Không cần video model đắt đỏ, không cần cài thủ công phức tạp. Mỗi template là một hệ thống vẽ bằng code, lồng tiếng Việt tự nhiên và xuất MP4 sắc nét ngay trên máy của bạn.
+        </p>
+        <div class="hero-ctas">
+          <a href="#templates" class="btn btn-lg btn-primary">Khám phá 99 mẫu</a>
+          <a href="#voices" class="btn btn-lg btn-secondary">Thử giọng Tiếng Việt</a>
+        </div>
+        <div class="hero-stats">
+          <span class="hero-stat-item"><span class="sq-bullet" style="margin:0"></span><strong>99</strong> template dựng sẵn</span>
+          <span class="hero-stat-item"><span class="sq-bullet" style="margin:0"></span><strong>96/99</strong> chạy 0 API key</span>
+          <span class="hero-stat-item"><span class="sq-bullet" style="margin:0"></span><strong>100%</strong> tối ưu Gemini 4 Neon</span>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-glow"></div>
+        <div class="hero-frame">
+          <div class="modal-tabs" id="heroTabs" style="margin-bottom:10px; flex-wrap:wrap;">
+            <button type="button" class="modal-tab active" data-src="/media/vi-sao-2h-sang-hologram.mp4" data-poster="/media/vi-sao-2h-sang-hologram-poster.jpg" data-meta="SCI-FI HOLOGRAM HUD · 9:16 REEL · 112S · VIENEU-TTS 48 KHZ" data-path="films/vi-sao-2h-sang-hologram">2h Sáng Overthinking · Hologram 3D (9:16)</button>
+            <button type="button" class="modal-tab" data-src="/media/vi-tri-chien-luoc-viet-nam.mp4" data-poster="/media/vi-tri-chien-luoc-poster.jpg" data-meta="3D MAP EXPLAINER · 1080P · 64,5S · VIENEU-TTS" data-path="films/vi-tri-chien-luoc-viet-nam">Vị trí chiến lược Việt Nam</button>
+            <button type="button" class="modal-tab" data-src="/media/gioi-thieu-opuscar-vn.mp4" data-poster="/media/gioi-thieu-poster.jpg" data-meta="INTRO SHOWCASE · 720P · 27S · VIENEU-TTS" data-path="films/gioi-thieu-opuscar-vn">Giới thiệu Opuscar Việt</button>
+          </div>
+          <div class="hero-video-box">
+            <video id="heroVideo" controls playsinline preload="metadata" poster="/media/vi-sao-2h-sang-hologram-poster.jpg">
+              <source src="/media/vi-sao-2h-sang-hologram.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="hero-caption-row">
+            <span class="hero-caption-pill" id="heroCaptionMeta">SCI-FI HOLOGRAM HUD · 9:16 REEL · 112S · VIENEU-TTS 48 KHZ</span>
+            <span id="heroCaptionPath">films/vi-sao-2h-sang-hologram</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Strip -->
+  <section id="demo" class="band-paper0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Template video thực tế</h2>
+          <p class="section-desc">
+            Bấm trực tiếp vào từng thẻ để phát video 720p ngay trong khung, hoặc mở chi tiết để chạy thử mã nguồn Canvas live và lấy prompt tiếng Việt.
+          </p>
+        </div>
+        <a href="#templates" class="btn btn-md btn-secondary">Xem tất cả 99 templates →</a>
+      </div>
+
+      <div class="featured-grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <!-- Vietnamese Voices & Gemini 4 Neon Studio -->
+  <section id="voices" class="band-paper">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Giọng đọc tiếng Việt &amp; hạ tầng sẵn sàng</h2>
+          <p class="section-desc">
+            Các video mẫu gốc của tác giả dùng tiếng Anh/Trung. Khi tạo video mới bằng Gemini 4 Neon, toàn bộ thoại và phụ đề chuyển sang tiếng Việt với các engine đang hot nhất.
+          </p>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Card 1: Edge-TTS Ready -->
+        <div class="studio-card">
+          <div>
+            <div class="studio-card-kicker">Mặc định · 0 API Key · Có sẵn</div>
+            <h3 class="studio-card-title">Edge-TTS Neural</h3>
+          </div>
+          <div class="studio-inset">
+            Tích hợp sẵn trong <code>tools/tts_vi.py</code>, tạo file 24 kHz WAV + <code>dur.json</code> đồng bộ chuẩn xác tới từng khung hình. Bấm để nghe thử file vừa tạo:
+          </div>
+          <div class="voice-sample-list" id="voiceSamples">
+            <button class="voice-sample-btn" data-src="/media/voices/hoaimy-explainer.wav">
+              <span>▶ Hoài Mỹ · Giải thích (Explainer)</span>
+              <span class="voice-sample-meta">+4%</span>
+            </button>
+            <button class="voice-sample-btn" data-src="/media/voices/hoaimy-tiktok.wav">
+              <span>▶ Hoài Mỹ · TikTok / Shorts</span>
+              <span class="voice-sample-meta">+12%</span>
+            </button>
+            <button class="voice-sample-btn" data-src="/media/voices/namminh-documentary.wav">
+              <span>▶ Nam Minh · Phim tài liệu</span>
+              <span class="voice-sample-meta">-4%</span>
+            </button>
+            <button class="voice-sample-btn" data-src="/media/voices/namminh-story.wav">
+              <span>▶ Nam Minh · Kể chuyện ấm áp</span>
+              <span class="voice-sample-meta">-2%</span>
+            </button>
+          </div>
+          <audio id="voiceSampleAudio" preload="none"></audio>
+        </div>
+
+        <!-- Card 2: VieNeu-TTS v3 Turbo -->
+        <div class="studio-card accent">
+          <div>
+            <div class="studio-card-kicker">Đã cài sẵn · Local 48 kHz · Song ngữ Anh–Việt</div>
+            <h3 class="studio-card-title">VieNeu-TTS v3 Turbo</h3>
+          </div>
+          <div class="studio-inset">
+            Mô hình TTS tiếng Việt thế hệ mới (<code>pnnbao97/VieNeu-TTS</code>) chạy ONNX Runtime tại máy không cần GPU hay eSpeak NG, đọc tự nhiên cả thuật ngữ song ngữ (<code>3D</code>, <code>API key</code>) và 25 giọng 3 miền.
+          </div>
+          <div class="voice-sample-list" id="vieneuSamples">
+            <button class="voice-sample-btn" data-src="/media/voices/vieneu-explainer.wav">
+              <span>▶ Ngọc Huyền · Explainer (Bắc · 48 kHz)</span>
+              <span class="voice-sample-meta">Tự nhiên</span>
+            </button>
+            <button class="voice-sample-btn" data-src="/media/voices/vieneu-documentary.wav">
+              <span>▶ Thiện Minh · Phim tài liệu (Bắc · 48 kHz)</span>
+              <span class="voice-sample-meta">Trầm ấm</span>
+            </button>
+            <button class="voice-sample-btn" data-src="/media/voices/vieneu-story.wav">
+              <span>▶ Thiền Tâm Đức · Kể chuyện (48 kHz)</span>
+              <span class="voice-sample-meta">Truyền cảm</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Gemini 4 Neon Status (Heritage Green Flagship Card) -->
+        <div class="studio-card flagship">
+          <div>
+            <div class="studio-card-kicker">Trạng thái máy &amp; Gemini 4 Neon</div>
+            <h3 class="studio-card-title">Studio Local Ready</h3>
+          </div>
+          <div class="studio-inset">
+            Skill gốc Claude đã được nâng cấp sang <code>.agents/skills/lemo-opuscar/SKILL.md</code> &amp; <code>GEMINI.md</code>, dùng trực tiếp subagent <code>image-generator</code> cho 3 style ✦.
+          </div>
+          <ul class="bullet-list" id="machineStatusList">
+            <li><span class="sq-bullet gold"></span><span>Đang kiểm tra trạng thái hệ thống...</span></li>
+          </ul>
+          <a href="#templates" class="btn btn-md btn-white">Chọn mẫu &amp; Tạo prompt ngay</a>
+        </div>
+      </div>
+
+      <!-- Live Vietnamese TTS Sandbox -->
+      <div class="tts-sandbox">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Thử tạo giọng nói tiếng Việt trực tiếp (Live TTS Sandbox)</strong>
+            <div style="font-size:13px; color:var(--muted);">Nhập câu thoại bất kỳ, server local sẽ gọi <code>tools/tts_vi.py</code> tạo file WAV ngay lập tức.</div>
+          </div>
+          <span class="badge badge-free-solid" id="ttsStatusBadge">Sẵn sàng</span>
+        </div>
+        <div class="tts-sandbox-row">
+          <input type="text" class="input-editorial" id="ttsInput" maxlength="280" value="Từ sơn dầu đến 3D, không cần API key — dựng video tiếng Việt chuẩn -14 LUFS ngay trên máy.">
+          <select class="input-editorial" id="ttsPreset">
+            <option value="vieneu:explainer">VieNeu-TTS · Ngọc Huyền (Explainer 48 kHz)</option>
+            <option value="vieneu:documentary">VieNeu-TTS · Thiện Minh (Tài liệu 48 kHz)</option>
+            <option value="vieneu:storytelling">VieNeu-TTS · Thiền Tâm Đức (Kể chuyện 48 kHz)</option>
+            <option value="vieneu:tech">VieNeu-TTS · Hải Đăng (Tech Keynote 48 kHz)</option>
+            <option value="edge:explainer">Edge-TTS · Hoài Mỹ (Explainer nhanh)</option>
+            <option value="edge:tiktok">Edge-TTS · Hoài Mỹ (TikTok +12%)</option>
+            <option value="edge:documentary">Edge-TTS · Nam Minh (Tài liệu)</option>
+          </select>
+          <button class="btn btn-md btn-ink" id="ttsGenBtn">Tạo &amp; Nghe giọng Việt</button>
+        </div>
+        <div id="ttsAudioWrap" style="margin-top:12px; display:none;">
+          <audio id="ttsLiveAudio" controls style="width:100%; height:38px;"></audio>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full 99-Template Gallery -->
+  <section id="templates" class="band-surface">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Kho 99 template dựng sẵn.</h2>
+          <p class="section-desc">
+            Chia theo 15 chủ đề nghệ thuật và kỹ thuật. Chọn một mẫu bất kỳ để xem video, thử Canvas trực tiếp, đọc hướng dẫn <code>STYLE.md</code> và sao chép câu lệnh cho Gemini 4 Neon.
+          </p>
+        </div>
+        <span class="eyebrow-pill" id="galleryCountPill">99 TEMPLATES · 15 CHỦ ĐỀ</span>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div>
+          <div style="font-size:12px; font-weight:900; letter-spacing:0.08em; text-transform:uppercase;">LỌC THEO 15 CHỦ ĐỀ &amp; TÌM KIẾM</div>
+          <div style="font-size:13px; color:var(--muted);">Chọn lĩnh vực hoặc gõ từ khóa (ví dụ: <i>sơn dầu</i>, <i>3D</i>, <i>bản đồ</i>, <i>keynote</i>).</div>
+        </div>
+
+        <div class="filter-controls">
+          <input type="search" class="input-editorial" id="searchInput" placeholder="Tìm tên template, mã hoặc ứng dụng..." style="width:240px;">
+          <div class="filter-dropdown-wrap" id="catDropdown">
+            <button type="button" class="dropdown-trigger" id="catTrigger" aria-expanded="false">
+              <span id="catTriggerLabel">Tất cả 15 chủ đề (99)</span>
+              <span style="color:var(--orange);">▾</span>
+            </button>
+            <div class="dropdown-panel" id="catPanel" role="listbox"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Chips -->
+      <div class="chip-row">
+        <button class="chip active" data-need="all">Tất cả (99)</button>
+        <button class="chip" data-need="nokey">0 API Key · Chạy Local (96)</button>
+        <button class="chip" data-need="image">✦ Cần tạo ảnh AI (3)</button>
+        <button class="chip" data-need="html">Live Canvas Web (97)</button>
+      </div>
+
+      <!-- Gallery Content -->
+      <div id="galleryContainer"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="band-paper">
+    <div class="container faq-wrap">
+      <h2 class="section-title" style="margin-bottom:24px;">Câu hỏi thường gặp</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span>Dự án này có cần mua API Key ngoài để tạo video không?</span>
+            <span class="faq-plus">+</span>
+          </summary>
+          <div class="faq-answer">
+            <strong>96/99 mẫu hoàn toàn không cần API key.</strong> Hình ảnh được vẽ bằng code (HTML Canvas, WebGL, Three.js) thông qua Playwright Chromium và ghép tiếng bằng FFmpeg ngay trên máy. Chỉ 3 mẫu ký hiệu <strong>✦</strong> (<i>Text Flash Cuts</i>, <i>Comic History</i>, <i>Manga Panels</i>) cần ảnh minh họa — và bản nâng cấp Gemini 4 Neon đã chuyển sang dùng subagent <code>image-generator</code> tích hợp sẵn.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>Vì sao video mẫu phát ra tiếng Anh/Trung? Khi tôi tạo mới có nói tiếng Việt không?</span>
+            <span class="faq-plus">+</span>
+          </summary>
+          <div class="faq-answer">
+            Video mẫu của kho gốc (<code>lemomo-ai/lemo-opuscar</code>) là demo minh họa của tác giả nên thuyết minh bằng tiếng Anh/Trung. Khi bạn giao đề tài tiếng Việt cho Gemini 4 Neon, agent sẽ viết kịch bản, chọn font có đủ dấu tiếng Việt và tự động gọi <code>tools/tts_vi.py</code> (Edge-TTS hoặc VieNeu-TTS v3 Turbo) để xuất video nói tiếng Việt hoàn chỉnh.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>Tôi muốn tải toàn bộ 99 video mẫu về ổ cứng để xem offline thì làm thế nào?</span>
+            <span class="faq-plus">+</span>
+          </summary>
+          <div class="faq-answer">
+            Bạn chỉ cần chạy lệnh: <code>.venv\Scripts\python.exe tools\download_demos.py --all</code> (~820 MB, có kiểm tra SHA-256). Sau khi tải, web app này sẽ tự ưu tiên phát video từ ổ cứng của bạn thay vì stream từ GitHub Pages.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>Làm sao xuất video dọc 9:16 cho TikTok / YouTube Shorts / Reels?</span>
+            <span class="faq-plus">+</span>
+          </summary>
+          <div class="faq-answer">
+            Tất cả công cụ render trong <code>core/render/</code> đều hỗ trợ tham số <code>--size 1080x1920</code>. Bạn chỉ cần chọn tỷ lệ <b>9:16</b> trong khung tạo Prompt ở từng template, Gemini 4 Neon sẽ tự bố cục lại khung hình dọc chuẩn.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Espresso Ink Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="brand-mark" style="background:rgba(255,255,255,0.12);">&gt;_</span>
+        <div>
+          <strong>Opuscar Việt</strong>
+          <span class="footer-muted"> · Dựa trên Lemo-Opuscar · Giao diện lấy cảm hứng từ Trạm AI</span>
+        </div>
+      </div>
+      <div class="footer-muted">
+        99 Template · 15 Chủ Đề · Gemini 4 Neon (Extra High) + Tiếng Việt TTS
+      </div>
+    </div>
+  </footer>
+
+  <!-- 2-Column Split Detail & Prompt Modal -->
+  <div class="modal-backdrop" id="tplModal" aria-hidden="true">
+    <div class="modal-shell" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Đóng">×</button>
+
+      <div class="modal-left">
+        <div class="modal-tabs">
+          <button type="button" class="modal-tab active" id="tabVideo">Video Mẫu (720p)</button>
+          <button type="button" class="modal-tab" id="tabCanvas">Chạy Live Canvas</button>
+          <span id="modalDuration" style="margin-left:auto; font-family:var(--font-mono); font-size:12px; color:var(--muted);"></span>
+        </div>
+        <div class="modal-stage" id="modalStage"></div>
+        <div style="font-size:12px; color:var(--muted); display:flex; justify-content:space-between; gap:8px;">
+          <span id="modalFilmName"></span>
+          <span id="modalSlugText" style="font-family:var(--font-mono);"></span>
+        </div>
+      </div>
+
+      <div class="modal-right">
+        <div class="modal-scroll">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; padding-right:36px;" id="modalBadges"></div>
+          <h2 id="modalTitle" style="margin:0; font-size:26px; font-weight:900; letter-spacing:-0.025em; line-height:1.12;"></h2>
+          <p id="modalDesc" style="margin:0; font-size:14px; color:var(--muted); line-height:1.65;"></p>
+
+          <div class="modal-info-box">
+            <div style="font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Phù hợp cho</div>
+            <div id="modalUses" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+
+          <!-- Interactive Vietnamese Prompt Builder -->
+          <div class="modal-info-box">
+            <div style="font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">
+              Tạo câu lệnh cho Gemini 4 Neon (Tiếng Việt)
+            </div>
+            <div style="display:grid; gap:8px; margin-bottom:10px;">
+              <input type="text" class="input-editorial" id="promptTopic" placeholder="Nhập chủ đề video của bạn..." value="Giải thích cách AI tự động dựng video từ code trong 45 giây" style="height:38px; font-size:13px;">
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+                <select class="input-editorial" id="promptVoice" style="height:36px; font-size:12px;">
+                  <option value="vieneu" selected>Giọng: VieNeu-TTS v3 Turbo (48 kHz Song ngữ)</option>
+                  <option value="explainer">Giọng: Edge Hoài Mỹ · Explainer</option>
+                  <option value="tiktok">Giọng: Edge Hoài Mỹ · TikTok</option>
+                  <option value="documentary">Giọng: Edge Nam Minh · Tài liệu</option>
+                  <option value="storytelling">Giọng: Edge Nam Minh · Kể chuyện</option>
+                </select>
+                <select class="input-editorial" id="promptAspect" style="height:36px; font-size:12px;">
+                  <option value="1920x1080 (16:9 ngang)">Khung: 16:9 Ngang</option>
+                  <option value="1080x1920 (9:16 dọc)">Khung: 9:16 Dọc (Shorts/TikTok)</option>
+                </select>
+              </div>
+            </div>
+            <div class="code-box" id="generatedPrompt"></div>
+          </div>
+
+          <details class="modal-info-box">
+            <summary style="cursor:pointer; font-size:12px; font-weight:800;">Xem quy tắc gốc (STYLE.md)</summary>
+            <div class="code-box" id="modalStyleMd" style="margin-top:10px; max-height:220px;">Đang tải...</div>
+          </details>
+        </div>
+
+        <div class="modal-sticky-foot">
+          <button type="button" class="btn btn-md btn-ink" id="copyPromptBtn" style="flex:1;">Copy lệnh tạo video</button>
+          <button type="button" class="btn btn-md btn-secondary" id="switchLiveBtn">Mở Live Canvas</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

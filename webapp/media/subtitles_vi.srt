@@ -1,0 +1,11 @@
+1
+00:00:00,500 --> 00:00:05,220
+Chào mừng đến với Lemo Opuscar, kho 99 mẫu video dựng hoàn toàn bằng code.
+
+2
+00:00:05,750 --> 00:00:10,730
+Không cần API key, tối ưu riêng cho Gemini 4 Neon cùng giọng đọc tiếng Việt tự nhiên.
+
+3
+00:00:11,250 --> 00:00:15,100
+Chỉ cần một chủ đề, từ sơn dầu đến 3D đều sẵn sàng thành phim.

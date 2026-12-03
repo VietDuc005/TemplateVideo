@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Canvas Sandbox · Lemo-Opuscar</title>
+  <style>
+    :root {
+      --paper: #f5f1ed;
+      --surface: #fffaf6;
+      --ink: #20150c;
+      --muted: #756657;
+      --line: #ded2c8;
+      --orange: #b95d2b;
+      --green: #2f5143;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; height: 100%; background: var(--paper); color: var(--ink);
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex; flex-direction: column;
+    }
+    .stage-wrap {
+      position: relative; flex: 1; background: #14100d; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    iframe {
+      position: absolute; top: 50%; left: 50%;
+      width: 1920px; height: 1080px; border: 0;
+      transform-origin: center center;
+      background: #14100d;
+    }
+    .status-overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+      background: rgba(32, 21, 12, 0.86); color: #fff; padding: 24px; text-align: center;
+      font-size: 14px; line-height: 1.5; z-index: 5;
+    }
+    .status-overlay.hidden { display: none; }
+    .controls {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; background: var(--surface); border-top: 1px solid var(--line);
+    }
+    .btn {
+      height: 34px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line);
+      background: var(--ink); color: #fff; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .btn:hover { background: var(--orange); border-color: var(--orange); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    input[type="range"] { flex: 1; accent-color: var(--orange); cursor: pointer; }
+    .time { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); min-width: 92px; text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap" id="stage">
+    <iframe id="frame" title="Live Canvas Preview"></iframe>
+    <div class="status-overlay" id="overlay">
+      <div id="overlayText">Đang khởi tạo mã nguồn template trong trình duyệt...</div>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="btn" id="playBtn" disabled>Tạm dừng</button>
+    <input type="range" id="scrub" min="0" max="10" step="0.04" value="0" disabled>
+    <span class="time" id="timeText">0.0s / 0.0s</span>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const slug = (params.get('slug') || '').replace(/[^a-z0-9-]/gi, '');
+    const stage = document.getElementById('stage');
+    const frame = document.getElementById('frame');
+    const overlay = document.getElementById('overlay');
+    const overlayText = document.getElementById('overlayText');
+    const playBtn = document.getElementById('playBtn');
+    const scrub = document.getElementById('scrub');
+    const timeText = document.getElementById('timeText');
+
+    function fitFrame() {
+      const r = stage.getBoundingClientRect();
+      const s = Math.min(r.width / 1920, r.height / 1080);
+      frame.style.transform = `translate(-50%, -50%) scale(${s})`;
+    }
+    new ResizeObserver(fitFrame).observe(stage);
+    fitFrame();
+
+    if (!slug) {
+      overlayText.textContent = 'Thiếu tham số ?slug=<template>';
+    } else if (slug === 'firefly-pointillism' || slug === 'oscilloscope-math') {
+      overlayText.innerHTML = `<strong>${slug}</strong> render khung hình trực tiếp bằng Python (<code>demo/film.py</code>), không chạy HTML Canvas.<br>Vui lòng xem tab <b>Video Mẫu (720p)</b> ở bên cạnh.`;
+    } else {
+      frame.src = `/styles/${slug}/demo/index.html`;
+      let playing = true;
+      let t = 0;
+      let dur = 10;
+      let lastTs = performance.now();
+      let rafId = null;
+
+      function updateTime() {
+        scrub.value = String(t);
+        timeText.textContent = `${t.toFixed(1)}s / ${dur.toFixed(1)}s`;
+      }
+
+      function tick(now) {
+        const dt = Math.min(0.1, (now - lastTs) / 1000);
+        lastTs = now;
+        const win = frame.contentWindow;
+        if (playing && win && typeof win.render === 'function') {
+          t = (t + dt) % dur;
+          try { win.render(t); } catch {}
+          updateTime();
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      const poll = setInterval(() => {
+        try {
+          const win = frame.contentWindow;
+          if (win && win.READY && typeof win.render === 'function') {
+            clearInterval(poll);
+            dur = Number(win.DUR) > 0 ? Number(win.DUR) : 30;
+            scrub.max = String(dur);
+            scrub.disabled = false;
+            playBtn.disabled = false;
+            overlay.classList.add('hidden');
+            t = Math.min(2.0, dur * 0.15);
+            try { win.render(t); } catch {}
+            updateTime();
+            lastTs = performance.now();
+            rafId = requestAnimationFrame(tick);
+          }
+        } catch {}
+      }, 200);
+
+      setTimeout(() => {
+        if (!overlay.classList.contains('hidden')) {
+          clearInterval(poll);
+          overlayText.innerHTML = 'Template này cần tài nguyên hoặc font bổ sung chưa tải về máy.<br>Bạn có thể xem trực tiếp ở tab <b>Video Mẫu (720p)</b>.';
+        }
+      }, 15000);
+
+      playBtn.addEventListener('click', () => {
+        playing = !playing;
+        playBtn.textContent = playing ? 'Tạm dừng' : 'Chạy tiếp';
+        lastTs = performance.now();
+      });
+
+      scrub.addEventListener('input', () => {
+        playing = false;
+        playBtn.textContent = 'Chạy tiếp';
+        t = Number(scrub.value);
+        try { frame.contentWindow?.render?.(t); } catch {}
+        updateTime();
+      });
+    }
+  </script>
+</body>
+</html>
